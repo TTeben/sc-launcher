@@ -8,7 +8,7 @@ Starts your Star Citizen companion apps together with the RSI Launcher, and dock
 
 ## Download
 
-1. Get `ScLauncher-1.1.0.zip` from the **Releases** section of this page.
+1. Get `ScLauncher-1.1.1.zip` from the **Releases** section of this page.
 2. Unzip the whole folder somewhere permanent and double-click `ScLauncher.exe`.
 3. Tick the apps that should start automatically and click **Save and start**.
 
@@ -21,7 +21,7 @@ Windows may show "Windows protected your PC", because the program has no paid si
 - The panel follows the RSI Launcher window and never takes the focus by itself.
 - It only starts programs and reads the launcher window's position. It doesn't change the launcher or the game, uses no internet and collects no data.
 
-Full guide: [Help (English).pdf](pdf/Help%20%28English%29.pdf)
+Full guide: [PDF](pdf/Help%20%28English%29.pdf) or [plain text](text/Help%20%28English%29.txt)
 
 ## Build it yourself
 
@@ -37,13 +37,13 @@ Star Citizen yardımcı uygulamalarını RSI Launcher ile birlikte başlatır; d
 
 ![Panel](help/img/panel-tr.png)
 
-1. Bu sayfanın **Releases** bölümünden `ScLauncher-1.1.0.zip` dosyasını indir.
+1. Bu sayfanın **Releases** bölümünden `ScLauncher-1.1.1.zip` dosyasını indir.
 2. Klasörün tamamını kalıcı bir yere çıkar ve `ScLauncher.exe` dosyasına çift tıkla.
 3. Otomatik açılmasını istediğin uygulamaları işaretle ve **Kaydet ve başlat** düğmesine bas.
 
 Windows "Windows kişisel bilgisayarınızı korudu" uyarısını gösterirse **Ek bilgi**, sonra **Yine de çalıştır** seçeneğine tıkla. Programın ücretli imza sertifikası olmadığı için bu uyarı çıkabilir.
 
-Ayrıntılı kılavuz: [Yardim (Turkce).pdf](pdf/Yardim%20%28Turkce%29.pdf)
+Ayrıntılı kılavuz: [PDF](pdf/Yardim%20%28Turkce%29.pdf) veya [düz metin](text/Yardim%20%28Turkce%29.txt)
 
 ---
 

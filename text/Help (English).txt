@@ -1,0 +1,112 @@
+﻿SC LAUNCHER 1.1 - INSTALLATION AND HELP
+=======================================
+
+Starts your Star Citizen companion apps together with the RSI Launcher,
+and keeps them one click away. For Windows 10 and 11.
+
+
+INSTALLATION
+------------
+
+1. Unzip the whole folder somewhere permanent, for example
+   C:\Tools\SC Launcher
+   Don't start it from inside the zip.
+
+2. Double-click ScLauncher.exe. Nothing needs to be installed.
+
+3. If Windows shows "Windows protected your PC", click "More info", then
+   "Run anyway". Windows shows this for programs without a paid signing
+   certificate. Only continue if you got the file from someone you trust.
+
+4. Tick the apps that should start automatically, then click
+   "Save and start".
+
+Desktop shortcut: right-click ScLauncher.exe and choose Send to > Desktop.
+Use it in place of your usual RSI Launcher shortcut. The RSI Launcher
+itself isn't changed.
+
+
+THE PANEL
+---------
+
+The panel attaches itself to the edge of the RSI Launcher window and
+follows it when you move, resize or minimize it.
+
+  Start / Show       Starts the app, or brings it to the front if it's
+                     already open.
+  Auto               Ticked apps start together with SC Launcher.
+  Start all ticked   Starts every ticked app that isn't open yet.
+  Edit list          Add, remove or reorder apps.
+  Hide               Hides the panel. Double-click its icon by the clock
+                     to bring it back.
+  TR                 Switches to Turkish.
+  ?                  Opens the help.
+  Small arrow        Folds the panel into a thin tab.
+
+Dots:
+  Green    running
+  Amber    starting
+  Red      problem: point at the row to see why
+  Grey     not running
+
+
+CHOOSING YOUR APPS
+------------------
+
+- "Find apps" looks for well-known Star Citizen companions, such as
+  VoiceAttack, GameGlass, TrackIR, opentrack and FFB-Bridge.
+- "Add app..." lets you pick any other program or shortcut.
+- "Remove" only takes the app off this list. It doesn't uninstall anything.
+- Apps start from top to bottom. The RSI Launcher always starts last.
+- A location in red means the program is no longer there.
+
+
+IF SOMETHING DOESN'T WORK
+-------------------------
+
+The RSI Launcher wasn't found
+  Click "Edit list", then "Add app...", and pick RSI Launcher.exe in the
+  folder where you installed it.
+
+An app has a red dot after an update
+  Its folder may have changed. Click "Start": if SC Launcher finds the new
+  place, it shows it, and a second click uses it.
+
+Windows asks for permission
+  Some apps need administrator rights, and that question comes from them.
+  SC Launcher itself runs without.
+
+"Show" doesn't bring an app back
+  Windows protects apps that run as administrator. Use the taskbar for
+  those.
+
+MOZA Cockpit waits
+  If you also use FFB-Bridge, it has to be ready first. SC Launcher waits
+  for it.
+
+The panel is gone
+  Look for the icon by the clock, perhaps behind the small ^ arrow, and
+  double-click it.
+
+
+CLOSING AND REMOVING IT
+-----------------------
+
+Right-click the icon by the clock and choose "Exit". Your apps stay open.
+To remove SC Launcher, exit it and delete its folder. If that folder was
+write-protected, your list is in %APPDATA%\ScLauncher.
+
+
+WHAT IT DOES AND DOESN'T DO
+---------------------------
+
+- It starts programs and reads the position of the RSI Launcher window.
+  It doesn't change the launcher or the game, or insert anything into them.
+- It doesn't use the internet and collects no data.
+- It saves two things next to itself: your list (apps.ini, with a backup
+  copy) and a log (sclauncher.log).
+
+
+SC Launcher is an unofficial fan-made tool, not affiliated with or endorsed
+by Cloud Imperium Games. Product names belong to their owners. Provided as
+is, without warranty.

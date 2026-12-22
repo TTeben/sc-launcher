@@ -16,8 +16,8 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("SC Launcher")]
 [assembly: AssemblyProduct("SC Launcher")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 
 namespace ScLauncher
 {
@@ -349,9 +349,11 @@ namespace ScLauncher
 
         void OpenHelp()
         {
-            string f = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), L.T("Help (English).pdf", "Yardim (Turkce).pdf"));
-            if (!File.Exists(f)) { Say(L.T("The help file is missing: ", "Yardım dosyası bulunamadı: ") + Path.GetFileName(f)); return; }
-            try { Process.Start(f); } catch (Exception x) { Say(x.Message); }
+            // The PDF first; the plain text guide when the PDF is missing or nothing on this PC opens it.
+            string name = L.T("Help (English)", "Yardim (Turkce)"), f = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), name);
+            if (File.Exists(f + ".pdf")) try { Process.Start(f + ".pdf"); return; } catch (Exception x) { Log.Write("help: " + x.Message); }
+            if (!File.Exists(f + ".txt")) { Say(L.T("The help file is missing: ", "Yardım dosyası bulunamadı: ") + name + ".txt"); return; }
+            try { Process.Start("notepad.exe", "\"" + f + ".txt\""); } catch (Exception x) { Say(x.Message); }
         }
 
         // Draws the panel into a file, for the help.

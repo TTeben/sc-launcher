@@ -1,0 +1,117 @@
+﻿SC LAUNCHER 1.1 - KURULUM VE YARDIM
+===================================
+
+Star Citizen yardımcı uygulamalarını RSI Launcher ile birlikte başlatır ve
+hepsini bir tık uzağında tutar. Windows 10 ve 11 için.
+
+
+KURULUM
+-------
+
+1. Klasörün tamamını kalıcı bir yere çıkar, örneğin
+   C:\Tools\SC Launcher
+   Zip dosyasının içinden çalıştırma.
+
+2. ScLauncher.exe dosyasına çift tıkla. Kurulum gerekmez.
+
+3. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa önce
+   "Ek bilgi", sonra "Yine de çalıştır" seçeneğine tıkla. Windows bu
+   uyarıyı ücretli imza sertifikası olmayan programlarda gösterir.
+   Yalnızca dosyayı güvendiğin birinden aldıysan devam et.
+
+4. Otomatik açılmasını istediğin uygulamaları işaretle, sonra
+   "Kaydet ve başlat" düğmesine bas.
+
+Masaüstü kısayolu: ScLauncher.exe dosyasına sağ tıkla ve
+Gönder > Masaüstü seçeneğini kullan. Bunu her zamanki RSI Launcher
+kısayolunun yerine kullanabilirsin. RSI Launcher'ın kendisi değişmez.
+
+
+PANEL
+-----
+
+Panel, RSI Launcher penceresinin kenarına yapışır; pencereyi taşıdığında,
+boyutlandırdığında veya küçülttüğünde onu izler.
+
+  Başlat / Göster    Uygulamayı açar; zaten açıksa öne getirir.
+  Oto                İşaretli uygulamalar SC Launcher ile birlikte açılır.
+  Hepsini başlat     İşaretli olup henüz açık olmayan uygulamaları açar.
+  Düzenle            Uygulama ekle, kaldır veya sırasını değiştir.
+  Gizle              Paneli gizler. Geri getirmek için saatin yanındaki
+                     simgesine çift tıkla.
+  EN                 İngilizceye geçer.
+  ?                  Yardımı açar.
+  Küçük ok           Paneli ince bir şerit hâline getirir.
+
+Noktalar:
+  Yeşil      çalışıyor
+  Turuncu    açılıyor
+  Kırmızı    sorun var: nedeni için satırın üzerine gel
+  Gri        kapalı
+
+
+UYGULAMALARINI SEÇME
+--------------------
+
+- "Uygulamaları bul", bilinen Star Citizen yardımcılarını arar:
+  VoiceAttack, GameGlass, TrackIR, opentrack, FFB-Bridge gibi.
+- "Uygulama ekle..." ile başka herhangi bir programı veya kısayolu
+  seçebilirsin.
+- "Kaldır", uygulamayı yalnızca bu listeden çıkarır. Hiçbir programı
+  silmez.
+- Uygulamalar yukarıdan aşağıya sırayla açılır. RSI Launcher her zaman en
+  son açılır.
+- Kırmızı yazılmış bir satır, programın artık o konumda olmadığını
+  gösterir.
+
+
+BİR SORUN OLURSA
+----------------
+
+RSI Launcher bulunamadı
+  "Düzenle", ardından "Uygulama ekle..." düğmesine bas ve kurduğun
+  klasördeki RSI Launcher.exe dosyasını seç.
+
+Güncellemeden sonra kırmızı nokta
+  Uygulamanın klasörü değişmiş olabilir. "Başlat" düğmesine bas:
+  SC Launcher yeni konumu bulursa gösterir, ikinci basışta onu kullanır.
+
+Windows izin istiyor
+  Bazı uygulamalar yönetici izni ister; bu soru onlardan gelir.
+  SC Launcher'ın kendisi yönetici izni kullanmaz.
+
+"Göster" uygulamayı geri getirmiyor
+  Windows, yönetici olarak çalışan uygulamaları korur. Bunlar için görev
+  çubuğunu kullan.
+
+MOZA Cockpit bekliyor
+  FFB-Bridge de kullanıyorsan önce onun hazır olması gerekir. SC Launcher
+  bunu bekler.
+
+Panel ortada yok
+  Saatin yanındaki simgeyi bul (küçük ^ okunun arkasında olabilir) ve çift
+  tıkla.
+
+
+KAPATMA VE KALDIRMA
+-------------------
+
+Saatin yanındaki simgeye sağ tıkla ve "SC Launcher'dan çık" seçeneğini
+kullan. Uygulamaların açık kalır. SC Launcher'ı kaldırmak için önce çık,
+sonra klasörünü sil. O klasör yazmaya karşı korumalıysa listen
+%APPDATA%\ScLauncher içindedir.
+
+
+NE YAPAR, NE YAPMAZ
+-------------------
+
+- Programları başlatır ve RSI Launcher penceresinin konumunu okur.
+  Launcher'ı veya oyunu değiştirmez, içlerine hiçbir şey eklemez.
+- İnternet kullanmaz ve hiçbir veri toplamaz.
+- Kendi yanına iki şey kaydeder: listen (apps.ini ve yedeği) ve bir günlük
+  dosyası (sclauncher.log).
+
+
+SC Launcher, hayranlar tarafından yapılmış resmî olmayan bir araçtır; Cloud
+Imperium Games ile bağlantısı yoktur ve onun tarafından onaylanmamıştır.
+Ürün adları sahiplerine aittir. Olduğu gibi, garantisiz sunulur.

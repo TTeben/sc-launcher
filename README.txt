@@ -1,14 +1,14 @@
-SC Launcher 1.1.0
+﻿SC Launcher 1.1.1
 
 ENGLISH
   1. Unzip the whole folder somewhere permanent.
   2. Double-click ScLauncher.exe and tick the apps you want.
-  Everything else is in "Help (English).pdf".
+  Everything else is in "Help (English)", as a PDF and as plain text.
 
 TÜRKÇE
   1. Klasörün tamamını kalıcı bir yere çıkar.
   2. ScLauncher.exe dosyasına çift tıkla ve istediğin uygulamaları işaretle.
-  Gerisi "Yardim (Turkce).pdf" dosyasında.
+  Gerisi "Yardim (Turkce)" dosyasında: PDF ve düz metin olarak.
 
 FOR THE CURIOUS
   source\          the full source code; Build.ps1 builds it with the compiler included in Windows
