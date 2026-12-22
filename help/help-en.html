@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SC Launcher - Help</title><link rel="stylesheet" href="help.css"></head><body>
+<header><h1>SC Launcher</h1><p>Starts your Star Citizen companion apps together with the RSI Launcher, and keeps them one click away.</p><p class="v">Version 1.1 &middot; Windows 10 and 11</p></header>
+
+<h2>Getting started</h2>
+<ol>
+<li><b>Unzip</b> the whole folder somewhere permanent, for example <code>C:\Tools\SC Launcher</code>. Don't start it from inside the zip.</li>
+<li><b>Double-click</b> <code>ScLauncher.exe</code>. Nothing needs to be installed.</li>
+<li><b>If Windows shows "Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for programs without a paid signing certificate. Only continue if you got the file from someone you trust.</li>
+<li><b>Tick the apps</b> that should start automatically, then click <b>Save and start</b>.</li>
+</ol>
+<p>For a desktop shortcut, right-click <code>ScLauncher.exe</code> and choose <b>Send to &gt; Desktop</b>. Use it in place of your usual RSI Launcher shortcut. The RSI Launcher itself isn't changed.</p>
+
+<section class="split">
+<div><h2>The panel</h2>
+<p>The panel attaches itself to the edge of the RSI Launcher window and follows it when you move, resize or minimize it.</p>
+<table>
+<tr><th>Start / Show</th><td>Starts the app, or brings it to the front if it's already open.</td></tr>
+<tr><th>Auto</th><td>Ticked apps start together with SC Launcher.</td></tr>
+<tr><th>Start all ticked</th><td>Starts every ticked app that isn't open yet.</td></tr>
+<tr><th>Edit list</th><td>Add, remove or reorder apps.</td></tr>
+<tr><th>Hide</th><td>Hides the panel. Double-click its icon by the clock to bring it back.</td></tr>
+<tr><th>TR</th><td>Switches to Turkish.</td></tr>
+<tr><th>?</th><td>Opens this help.</td></tr>
+<tr><th>Small arrow</th><td>Folds the panel into a thin tab.</td></tr>
+</table>
+<p class="dots"><span><i class="g"></i>running </span> <span><i class="a"></i>starting </span> <span><i class="r"></i>problem: point at the row to see why </span> <span><i class="o"></i>not running</span> </p></div>
+<img src="img/panel-en.png" class="panel" alt="The panel">
+</section>
+
+<section class="keep"><h2>Choosing your apps</h2>
+<img src="img/setup-en.png" class="wide" alt="The app list window">
+<ul>
+<li><b>Find apps</b> looks for well-known Star Citizen companions, such as VoiceAttack, GameGlass, TrackIR, opentrack and FFB-Bridge.</li>
+<li><b>Add app...</b> lets you pick any other program or shortcut.</li>
+<li><b>Remove</b> only takes the app off this list. It doesn't uninstall anything.</li>
+<li>Apps start from top to bottom. The RSI Launcher always starts last.</li>
+<li>A location in red means the program is no longer there.</li>
+</ul></section>
+
+<section class="keep"><h2>If something doesn't work</h2>
+<table>
+<tr><th>The RSI Launcher wasn't found</th><td>Click <b>Edit list</b>, then <b>Add app...</b>, and pick <code>RSI Launcher.exe</code> in the folder where you installed it.</td></tr>
+<tr><th>An app has a red dot after an update</th><td>Its folder may have changed. Click <b>Start</b>: if SC Launcher finds the new place, it shows it, and a second click uses it.</td></tr>
+<tr><th>Windows asks for permission</th><td>Some apps need administrator rights, and that question comes from them. SC Launcher itself runs without.</td></tr>
+<tr><th>Show doesn't bring an app back</th><td>Windows protects apps that run as administrator. Use the taskbar for those.</td></tr>
+<tr><th>MOZA Cockpit waits</th><td>If you also use FFB-Bridge, it has to be ready first. SC Launcher waits for it.</td></tr>
+<tr><th>The panel is gone</th><td>Look for the icon by the clock, perhaps behind the small ^ arrow, and double-click it.</td></tr>
+</table></section>
+
+<section class="keep"><h2>Closing and removing it</h2>
+<p>Right-click the icon by the clock and choose <b>Exit</b>. Your apps stay open. To remove SC Launcher, exit it and delete its folder. If that folder was write-protected, your list is in <code>%APPDATA%\ScLauncher</code>.</p>
+<h2>What it does and doesn't do</h2>
+<ul>
+<li>It starts programs and reads the position of the RSI Launcher window. It doesn't change the launcher or the game, or insert anything into them.</li>
+<li>It doesn't use the internet and collects no data.</li>
+<li>It saves two things next to itself: your list (<code>apps.ini</code>, with a backup copy) and a log (<code>sclauncher.log</code>).</li>
+</ul>
+<p class="small">SC Launcher is an unofficial fan-made tool, not affiliated with or endorsed by Cloud Imperium Games. Product names belong to their owners. Provided as is, without warranty.</p></section>
+</body></html>

@@ -1,0 +1,5 @@
+*.exe
+apps.ini*
+sclauncher.log
+selftest*/
+*.zip

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>SC Launcher - Yardım</title><link rel="stylesheet" href="help.css"></head><body>
+<header><h1>SC Launcher</h1><p>Star Citizen yardımcı uygulamalarını RSI Launcher ile birlikte başlatır ve hepsini bir tık uzağında tutar.</p><p class="v">Sürüm 1.1 &middot; Windows 10 ve 11</p></header>
+
+<h2>Başlarken</h2>
+<ol>
+<li><b>Klasörün tamamını</b> kalıcı bir yere çıkar, örneğin <code>C:\Tools\SC Launcher</code>. Zip dosyasının içinden çalıştırma.</li>
+<li><code>ScLauncher.exe</code> dosyasına <b>çift tıkla</b>. Kurulum gerekmez.</li>
+<li><b>"Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa</b> önce <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b> seçeneğine tıkla. Windows bu uyarıyı ücretli imza sertifikası olmayan programlarda gösterir. Yalnızca dosyayı güvendiğin birinden aldıysan devam et.</li>
+<li>Otomatik açılmasını istediğin <b>uygulamaları işaretle</b>, sonra <b>Kaydet ve başlat</b> düğmesine bas.</li>
+</ol>
+<p>Masaüstü kısayolu için <code>ScLauncher.exe</code> dosyasına sağ tıkla ve <b>Gönder &gt; Masaüstü</b> seçeneğini kullan. Bunu her zamanki RSI Launcher kısayolunun yerine kullanabilirsin. RSI Launcher'ın kendisi değişmez.</p>
+
+<section class="split">
+<div><h2>Panel</h2>
+<p>Panel, RSI Launcher penceresinin kenarına yapışır; pencereyi taşıdığında, boyutlandırdığında veya küçülttüğünde onu izler.</p>
+<table>
+<tr><th>Başlat / Göster</th><td>Uygulamayı açar; zaten açıksa öne getirir.</td></tr>
+<tr><th>Oto</th><td>İşaretli uygulamalar SC Launcher ile birlikte açılır.</td></tr>
+<tr><th>Hepsini başlat</th><td>İşaretli olup henüz açık olmayan uygulamaları açar.</td></tr>
+<tr><th>Düzenle</th><td>Uygulama ekle, kaldır veya sırasını değiştir.</td></tr>
+<tr><th>Gizle</th><td>Paneli gizler. Geri getirmek için saatin yanındaki simgesine çift tıkla.</td></tr>
+<tr><th>EN</th><td>İngilizceye geçer.</td></tr>
+<tr><th>?</th><td>Bu yardımı açar.</td></tr>
+<tr><th>Küçük ok</th><td>Paneli ince bir şerit hâline getirir.</td></tr>
+</table>
+<p class="dots"><span><i class="g"></i>çalışıyor </span> <span><i class="a"></i>açılıyor </span> <span><i class="r"></i>sorun var: nedeni için satırın üzerine gel </span> <span><i class="o"></i>kapalı</span> </p></div>
+<img src="img/panel-tr.png" class="panel" alt="Panel">
+</section>
+
+<section class="keep"><h2>Uygulamalarını seçme</h2>
+<img src="img/setup-tr.png" class="wide" alt="Uygulama listesi penceresi">
+<ul>
+<li><b>Uygulamaları bul</b>, bilinen Star Citizen yardımcılarını arar: VoiceAttack, GameGlass, TrackIR, opentrack, FFB-Bridge gibi.</li>
+<li><b>Uygulama ekle...</b> ile başka herhangi bir programı veya kısayolu seçebilirsin.</li>
+<li><b>Kaldır</b>, uygulamayı yalnızca bu listeden çıkarır. Hiçbir programı silmez.</li>
+<li>Uygulamalar yukarıdan aşağıya sırayla açılır. RSI Launcher her zaman en son açılır.</li>
+<li>Kırmızı yazılmış bir satır, programın artık o konumda olmadığını gösterir.</li>
+</ul></section>
+
+<section class="keep"><h2>Bir sorun olursa</h2>
+<table>
+<tr><th>RSI Launcher bulunamadı</th><td><b>Düzenle</b>, ardından <b>Uygulama ekle...</b> düğmesine bas ve kurduğun klasördeki <code>RSI Launcher.exe</code> dosyasını seç.</td></tr>
+<tr><th>Güncellemeden sonra kırmızı nokta</th><td>Uygulamanın klasörü değişmiş olabilir. <b>Başlat</b> düğmesine bas: SC Launcher yeni konumu bulursa gösterir, ikinci basışta onu kullanır.</td></tr>
+<tr><th>Windows izin istiyor</th><td>Bazı uygulamalar yönetici izni ister; bu soru onlardan gelir. SC Launcher'ın kendisi yönetici izni kullanmaz.</td></tr>
+<tr><th>Göster uygulamayı geri getirmiyor</th><td>Windows, yönetici olarak çalışan uygulamaları korur. Bunlar için görev çubuğunu kullan.</td></tr>
+<tr><th>MOZA Cockpit bekliyor</th><td>FFB-Bridge de kullanıyorsan önce onun hazır olması gerekir. SC Launcher bunu bekler.</td></tr>
+<tr><th>Panel ortada yok</th><td>Saatin yanındaki simgeyi bul (küçük ^ okunun arkasında olabilir) ve çift tıkla.</td></tr>
+</table></section>
+
+<section class="keep"><h2>Kapatma ve kaldırma</h2>
+<p>Saatin yanındaki simgeye sağ tıkla ve <b>SC Launcher'dan çık</b> seçeneğini kullan. Uygulamaların açık kalır. SC Launcher'ı kaldırmak için önce çık, sonra klasörünü sil. O klasör yazmaya karşı korumalıysa listen <code>%APPDATA%\ScLauncher</code> içindedir.</p>
+<h2>Ne yapar, ne yapmaz</h2>
+<ul>
+<li>Programları başlatır ve RSI Launcher penceresinin konumunu okur. Launcher'ı veya oyunu değiştirmez, içlerine hiçbir şey eklemez.</li>
+<li>İnternet kullanmaz ve hiçbir veri toplamaz.</li>
+<li>Kendi yanına iki şey kaydeder: listen (<code>apps.ini</code> ve yedeği) ve bir günlük dosyası (<code>sclauncher.log</code>).</li>
+</ul>
+<p class="small">SC Launcher, hayranlar tarafından yapılmış resmî olmayan bir araçtır; Cloud Imperium Games ile bağlantısı yoktur ve onun tarafından onaylanmamıştır. Ürün adları sahiplerine aittir. Olduğu gibi, garantisiz sunulur.</p></section>
+</body></html>
