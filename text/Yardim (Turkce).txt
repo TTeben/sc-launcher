@@ -1,4 +1,4 @@
-﻿SC LAUNCHER 1.1 - KURULUM VE YARDIM
+﻿SC LAUNCHER 1.2 - KURULUM VE YARDIM
 ===================================
 
 Star Citizen yardımcı uygulamalarını RSI Launcher ile birlikte başlatır ve
@@ -63,6 +63,24 @@ UYGULAMALARINI SEÇME
   son açılır.
 - Kırmızı yazılmış bir satır, programın artık o konumda olmadığını
   gösterir.
+
+
+OTOMATİK KAPATMA
+----------------
+
+RSI Launcher kapanınca ne olacağını "Düzenle" penceresindeki iki kutu
+belirler. Başlangıçta ikisi de kapalıdır.
+
+- "...SC Launcher da kapansın": panel ve saatin yanındaki simgesi kapanır.
+- "...SC Launcher'ın açtığı uygulamalar da kapansın": yalnızca
+  SC Launcher'ın başlattığı uygulamalar kapanır. Kendi açtıkların açık
+  kalır.
+
+Star Citizen çalışırken hiçbir şey kapatılmaz. RSI Launcher yalnızca
+yeniden başlıyor olabilir diye yaklaşık 10 saniye de beklenir. Uygulamalar
+normal şekilde kapatılır, asla zorlanmaz; bu yüzden saatin yanına gizlenen
+veya soru soran bir uygulama açık kalabilir. SC Launcher hangilerinin açık
+kaldığını söyler.
 
 
 BİR SORUN OLURSA

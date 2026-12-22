@@ -1,4 +1,4 @@
-﻿SC Launcher 1.1.1
+﻿SC Launcher 1.2.0
 
 ENGLISH
   1. Unzip the whole folder somewhere permanent.
@@ -14,6 +14,10 @@ FOR THE CURIOUS
   source\          the full source code; Build.ps1 builds it with the compiler included in Windows
   SHA256.txt       checksums, to verify that the files were not altered
   -config <file>   use another app list          -nostart   open only the panel, start nothing
-  -dryrun          show what would be started    -selftest <folder> / -selftest2 <folder>   run the tests
+  -dryrun          show what would be started    -selftest <folder>   run the tests (also -selftest2, -selftest3)
+
+LICENSE / LİSANS
+  Copyright (c) 2026 TTeben. Free software under the GNU General Public License, version 3: see LICENSE.txt.
+  Özgür yazılım, GNU Genel Kamu Lisansı sürüm 3 ile sunulur: LICENSE.txt dosyasına bak.
 
 Unofficial fan-made tool, not affiliated with or endorsed by Cloud Imperium Games. Provided as is, without warranty.

@@ -1,4 +1,4 @@
-// The window for choosing apps: shown on the first start, and from "Edit list".
+﻿// The window for choosing apps: shown on the first start, and from "Edit list".
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -13,6 +13,7 @@ namespace ScLauncher
         public bool Saved;
         readonly ListView list = new ListView(); readonly Label intro = new Label(), note = new Label();
         readonly Button add = new Button(), search = new Button(), remove = new Button(), up = new Button(), down = new Button(), ok = new Button(), cancel = new Button();
+        readonly CheckBox closeSelf = new CheckBox(), closeApps = new CheckBox();
         readonly ComboBox lang = new ComboBox(); bool filling; string noteEn = "", noteTr = "";
 
         public ListEditor(Config c, bool first, FindOptions o)
@@ -20,7 +21,7 @@ namespace ScLauncher
             Cfg = c; this.first = first; find = o;
             SuspendLayout();
             AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
-            Font = new Font("Segoe UI", 9f); ClientSize = new Size(720, 440); MinimumSize = new Size(620, 400);
+            Font = new Font("Segoe UI", 9f); ClientSize = new Size(720, 492); MinimumSize = new Size(620, 450);
             StartPosition = FormStartPosition.CenterScreen; BackColor = Color.White;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AnchorStyles tr = AnchorStyles.Top | AnchorStyles.Right, bl = AnchorStyles.Bottom | AnchorStyles.Left, br = AnchorStyles.Bottom | AnchorStyles.Right;
@@ -30,10 +31,14 @@ namespace ScLauncher
             list.Columns.Add("", 160); list.Columns.Add("", 355);
             Button[] side = { add, search, remove, up, down };
             for (int i = 0; i < side.Length; i++) { side[i].SetBounds(570, 58 + i * 36, 134, 30); side[i].Anchor = tr; Controls.Add(side[i]); }
-            note.SetBounds(16, 364, 688, 20); note.ForeColor = Color.FromArgb(150, 80, 0); note.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lang.SetBounds(16, 398, 120, 26); lang.Anchor = bl; lang.DropDownStyle = ComboBoxStyle.DropDownList; lang.Items.Add("English"); lang.Items.Add("T\u00FCrk\u00E7e");
-            ok.SetBounds(414, 394, 170, 32); ok.Anchor = br; cancel.SetBounds(594, 394, 110, 32); cancel.Anchor = br;
-            Controls.AddRange(new Control[] { intro, list, note, lang, ok, cancel });
+            closeSelf.SetBounds(18, 364, 686, 24); closeSelf.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; closeSelf.Checked = c.CloseSelf;
+            closeApps.SetBounds(18, 388, 686, 24); closeApps.Anchor = closeSelf.Anchor; closeApps.Checked = c.CloseApps;
+            closeSelf.CheckedChanged += delegate { Cfg.CloseSelf = closeSelf.Checked; Config.SetKey(Cfg.PanelRaw, "closewithlauncher", closeSelf.Checked ? "yes" : "no"); };
+            closeApps.CheckedChanged += delegate { Cfg.CloseApps = closeApps.Checked; Config.SetKey(Cfg.PanelRaw, "closeapps", closeApps.Checked ? "yes" : "no"); };
+            note.SetBounds(16, 418, 688, 20); note.ForeColor = Color.FromArgb(150, 80, 0); note.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lang.SetBounds(16, 450, 120, 26); lang.Anchor = bl; lang.DropDownStyle = ComboBoxStyle.DropDownList; lang.Items.Add("English"); lang.Items.Add("T\u00FCrk\u00E7e");
+            ok.SetBounds(414, 446, 170, 32); ok.Anchor = br; cancel.SetBounds(594, 446, 110, 32); cancel.Anchor = br;
+            Controls.AddRange(new Control[] { intro, list, closeSelf, closeApps, note, lang, ok, cancel });
             lang.SelectedIndex = L.Tr ? 1 : 0;
             lang.SelectedIndexChanged += delegate { L.Tr = lang.SelectedIndex == 1; Config.SetKey(Cfg.PanelRaw, "language", L.Tr ? "tr" : "en"); Cfg.Language = L.Tr ? "tr" : "en"; Texts(); };
             add.Click += delegate { Pick(); }; search.Click += delegate { Search(); }; remove.Click += delegate { RemoveSelected(); };
@@ -57,6 +62,8 @@ namespace ScLauncher
             add.Text = L.T("Add app...", "Uygulama ekle..."); search.Text = L.T("Find apps", "Uygulamalar\u0131 bul"); remove.Text = L.T("Remove", "Kald\u0131r");
             up.Text = L.T("Move up", "Yukar\u0131 ta\u015F\u0131"); down.Text = L.T("Move down", "A\u015Fa\u011F\u0131 ta\u015F\u0131");
             ok.Text = first ? L.T("Save and start", "Kaydet ve ba\u015Flat") : L.T("Save", "Kaydet"); cancel.Text = L.T("Cancel", "Vazge\u00E7");
+            closeSelf.Text = L.T("When the RSI Launcher closes, close SC Launcher too", "RSI Launcher kapanınca SC Launcher da kapansın");
+            closeApps.Text = L.T("When the RSI Launcher closes, close the apps SC Launcher opened", "RSI Launcher kapanınca SC Launcher'ın açtığı uygulamalar da kapansın");
             Note(noteEn, noteTr); Buttons();
         }
 
@@ -119,6 +126,7 @@ namespace ScLauncher
             Cfg.Apps.Add(e); Fill(e); Note(name + " added.", name + " eklendi.");
         }
 
+        public void SetClosing(bool self, bool apps) { closeSelf.Checked = self; closeApps.Checked = apps; }
         public void PlainColors() { foreach (ListViewItem i in list.Items) i.ForeColor = SystemColors.WindowText; } // example paths in the help picture
         public void SelectApp(string name) { foreach (ListViewItem i in list.Items) i.Selected = i.Text == name; }
         public void RemoveSelected() { AppEntry a = Selected(); if (a == null) return; Cfg.Apps.Remove(a); Fill(null); Note(a.Name + " removed from the list. The program itself is untouched.", a.Name + " listeden kald\u0131r\u0131ld\u0131. Program\u0131n kendisine dokunulmad\u0131."); }

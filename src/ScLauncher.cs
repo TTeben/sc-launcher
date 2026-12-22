@@ -16,8 +16,8 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("SC Launcher")]
 [assembly: AssemblyProduct("SC Launcher")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 namespace ScLauncher
 {
@@ -71,6 +71,18 @@ namespace ScLauncher
             if (p == IntPtr.Zero) return null;
             try { StringBuilder s = new StringBuilder(1024); int n = 1024; return QueryFullProcessImageName(p, 0, s, ref n) ? s.ToString() : null; }
             finally { CloseHandle(p); }
+        }
+
+        // Asks every normal window of these processes to close, as its X button does. Never forces anything.
+        public static void AskToClose(ICollection<int> pids)
+        {
+            if (pids.Count == 0) return;
+            EnumWindows(delegate(IntPtr h, IntPtr l)
+            {
+                uint pid; GetWindowThreadProcessId(h, out pid);
+                if (pids.Contains((int)pid) && IsWindowVisible(h) && Title(h).Length > 0 && !Cloaked(h)) PostMessage(h, 0x10, IntPtr.Zero, IntPtr.Zero);
+                return true;
+            }, IntPtr.Zero);
         }
 
         // The largest visible, titled top-level window of any of these processes.
@@ -157,6 +169,33 @@ namespace ScLauncher
     {
         public delegate void Notify(string message);
 
+        // Apps opened by SC Launcher in this session and not closed since.
+        static readonly HashSet<string> opened = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        public static void Forget(string path) { lock (opened) opened.Remove(path); }
+
+        // Closes those apps together; one that another app needs is closed after that other app. Returns the names of apps that stayed open.
+        public static List<string> CloseOpened(Config c, Notify say)
+        {
+            List<AppEntry> mine = new List<AppEntry>(); List<string> left = new List<string>();
+            lock (opened) foreach (AppEntry e in c.Apps) if (!e.IsLauncher && opened.Contains(e.Path)) mine.Add(e);
+            say(L.T("Closing the apps...", "Uygulamalar kapatılıyor..."));
+            foreach (bool needed in new bool[] { false, true })
+            {
+                List<AppEntry> now = mine.FindAll(delegate(AppEntry e) { return needed == mine.Exists(delegate(AppEntry x) { return string.Equals(x.Needs, e.Name, StringComparison.OrdinalIgnoreCase); }); });
+                foreach (AppEntry e in now) Native.AskToClose(e.Pids());
+                DateTime end = DateTime.Now.AddSeconds(5);
+                while (DateTime.Now < end && now.Exists(delegate(AppEntry e) { return e.Pids().Count > 0; })) Thread.Sleep(150);
+                foreach (AppEntry e in now)
+                {
+                    bool gone = e.Pids().Count == 0;
+                    Log.Write(gone ? e.Name + ": closed" : "still open: " + e.Name);
+                    if (!gone) left.Add(e.Name);
+                    Forget(e.Path);
+                }
+            }
+            return left;
+        }
+
         public static string Launch(AppEntry e)
         {
             if (!File.Exists(e.Path)) return L.T("not found: ", "bulunamadı: ") + e.Path;
@@ -183,6 +222,7 @@ namespace ScLauncher
                 e.Running = e.Pids().Count > 0;
                 if (!e.Running) err = L.T("started, but closed again", "açıldı ama hemen kapandı");
             }
+            if (err == null && e.Tracked && !e.IsLauncher) lock (opened) opened.Add(e.Path);
             e.Error = err; e.Busy = false;
             Log.Write(e.Name + ": " + (err == null ? "started" : "FAILED, " + err));
             say(err == null ? L.T(e.Name + " started.", e.Name + " açıldı.") : e.Name + ": " + err);
@@ -428,6 +468,44 @@ namespace ScLauncher
             Work(delegate { try { Starter.StartOne(e, Say); } catch (Exception x) { e.Busy = false; Say(x.Message); } });
         }
 
+        bool launcherSeen, finishing; DateTime launcherGone = DateTime.MinValue;
+
+        // The RSI Launcher has really closed: not restarting, and the game is not running either.
+        void WatchLauncher()
+        {
+            AppEntry l = cfg.Launcher();
+            if (l == null || finishing) return;
+            if (l.Running) { launcherSeen = true; launcherGone = DateTime.MinValue; return; }
+            if (!launcherSeen || sequence || l.Busy || editor != null || GameRunning()) { launcherGone = DateTime.MinValue; return; }
+            if (launcherGone == DateTime.MinValue) launcherGone = DateTime.Now;
+            if (DateTime.Now - launcherGone < TimeSpan.FromSeconds(cfg.CloseDelay)) return;
+            launcherSeen = false;
+            if (!cfg.CloseApps) { if (cfg.CloseSelf) { Log.Write("RSI Launcher closed: closing SC Launcher"); Close(); } return; }
+            finishing = true; Config c = cfg; Log.Write("RSI Launcher closed: closing the apps opened here");
+            Work(delegate
+            {
+                List<string> left = new List<string>();
+                try { left = Starter.CloseOpened(c, Say); } catch (Exception x) { Log.Write("closing error: " + x); }
+                try
+                {
+                    if (left.Count > 0)
+                    {
+                        BeginInvoke((MethodInvoker)delegate { tray.ShowBalloonTip(5000, "SC Launcher", L.T("Still open: ", "Hâlâ açık: ") + string.Join(", ", left.ToArray()), ToolTipIcon.None); });
+                        if (c.CloseSelf) Thread.Sleep(5000);
+                    }
+                    BeginInvoke((MethodInvoker)delegate { finishing = false; Say(""); if (c.CloseSelf) Close(); });
+                }
+                catch { }
+            });
+        }
+
+        bool GameRunning()
+        {
+            if (cfg.Game.Length == 0) return false;
+            Process[] g = Process.GetProcessesByName(cfg.Game); foreach (Process p in g) p.Dispose();
+            return g.Length > 0;
+        }
+
         void RefreshStatus()
         {
             try
@@ -435,7 +513,8 @@ namespace ScLauncher
                 if (!sequence && File.Exists(cfg.File) && File.GetLastWriteTimeUtc(cfg.File) != cfg.Stamp) { cfg = Config.Load(cfg.File); L.Set(cfg.Language); Relayout(); Say(L.T("App list reloaded.", "Uygulama listesi yenilendi.")); }
             }
             catch (Exception x) { Say(L.T("App list: ", "Uygulama listesi: ") + x.Message); }
-            foreach (AppEntry e in cfg.Apps) { bool r = e.Pids().Count > 0; if (r) e.Error = null; e.Running = r; }
+            foreach (AppEntry e in cfg.Apps) { bool r = e.Pids().Count > 0; if (r) e.Error = null; else if (!e.Busy) Starter.Forget(e.Path); e.Running = r; }
+            WatchLauncher();
             Invalidate();
             if (snapshot != null && docked && DateTime.Now - dockedAt > TimeSpan.FromSeconds(2))
             {
@@ -610,6 +689,7 @@ namespace ScLauncher
             string at = Program.Arg(a, "-at") ?? "100,100,260,140"; string[] q = at.Split(',');
             Bounds = new Rectangle(int.Parse(q[0]), int.Parse(q[1]), int.Parse(q[2]), int.Parse(q[3]));
             string log = Program.Arg(a, "-log"), rf = Program.Arg(a, "-readyfile"), rt = Program.Arg(a, "-readytext"), rd = Program.Arg(a, "-readydelay");
+            if (Program.Arg(a, "-stubborn") != null) FormClosing += delegate(object s, FormClosingEventArgs e) { e.Cancel = true; };
             Shown += delegate
             {
                 if (log != null) File.AppendAllText(log, Text + "|" + DateTime.Now.Ticks + Environment.NewLine);
@@ -646,6 +726,7 @@ namespace ScLauncher
             string cul = Arg(a, "-culture");
             if (cul != null) Thread.CurrentThread.CurrentCulture = Thread.CurrentThread.CurrentUICulture = System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo(cul);
             if (Has(a, "-selftest")) return SelfTest.Run(Arg(a, "-selftest"));
+            if (Has(a, "-selftest3")) return SelfTest3.Run(Arg(a, "-selftest3"), Arg(a, "-part") ?? "");
             if (Has(a, "-selftest2")) return SelfTest2.Run(Arg(a, "-selftest2"));
             L.Set("auto");
 

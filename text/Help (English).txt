@@ -1,4 +1,4 @@
-﻿SC LAUNCHER 1.1 - INSTALLATION AND HELP
+﻿SC LAUNCHER 1.2 - INSTALLATION AND HELP
 =======================================
 
 Starts your Star Citizen companion apps together with the RSI Launcher,
@@ -59,6 +59,22 @@ CHOOSING YOUR APPS
 - "Remove" only takes the app off this list. It doesn't uninstall anything.
 - Apps start from top to bottom. The RSI Launcher always starts last.
 - A location in red means the program is no longer there.
+
+
+CLOSING AUTOMATICALLY
+---------------------
+
+Two tick boxes in "Edit list" decide what happens when the RSI Launcher
+closes. Both are off at first.
+
+- "...close SC Launcher too": the panel and its icon by the clock close.
+- "...close the apps SC Launcher opened": only apps that SC Launcher
+  started are closed. Apps you opened yourself stay open.
+
+Nothing closes while Star Citizen is running. SC Launcher also waits about
+10 seconds, in case the RSI Launcher is only restarting. Apps are asked to
+close normally and are never forced, so one that hides by the clock or asks
+a question may stay open. SC Launcher tells you which ones.
 
 
 IF SOMETHING DOESN'T WORK

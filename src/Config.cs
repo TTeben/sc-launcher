@@ -1,4 +1,4 @@
-// Languages, the app list file (apps.ini) and its editing without losing comments.
+﻿// Languages, the app list file (apps.ini) and its editing without losing comments.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -19,7 +19,8 @@ namespace ScLauncher
         public string File, Language = "auto";
         public List<AppEntry> Apps = new List<AppEntry>();
         public List<string> PanelRaw = new List<string>();
-        public bool Collapsed;
+        public bool Collapsed, CloseSelf, CloseApps; // what to do once the RSI Launcher has closed
+        public int CloseDelay = 10; public string Game = "StarCitizen";
         public DateTime Stamp;
 
         static readonly string[] Header = {
@@ -34,6 +35,12 @@ namespace ScLauncher
             "# needs         wait until that app is ready before starting this one",
             "# readyfile / readytext / readytimeout",
             "#               the app is ready once this text is in this file; give up after so many seconds",
+            "#",
+            "# In [panel]:",
+            "# closewithlauncher   yes = SC Launcher closes itself after the RSI Launcher has closed",
+            "# closeapps           yes = the apps that SC Launcher opened are closed then too",
+            "# closedelay          seconds to wait first, in case the RSI Launcher is only restarting (10)",
+            "# game                nothing is closed while this program runs (StarCitizen)",
             "" };
 
         static bool Yes(string v) { v = v.Trim().ToLowerInvariant(); return v == "yes" || v == "true" || v == "1" || v == "on"; }
@@ -41,7 +48,7 @@ namespace ScLauncher
         public static Config New(string file)
         {
             Config c = new Config(); c.File = file; c.PanelRaw.AddRange(Header);
-            c.PanelRaw.Add("[panel]"); c.PanelRaw.Add("collapsed = no"); c.PanelRaw.Add("language = auto"); c.PanelRaw.Add("");
+            c.PanelRaw.Add("[panel]"); c.PanelRaw.Add("collapsed = no"); c.PanelRaw.Add("language = auto"); c.PanelRaw.Add("closewithlauncher = no"); c.PanelRaw.Add("closeapps = no"); c.PanelRaw.Add("");
             return c;
         }
 
@@ -65,7 +72,10 @@ namespace ScLauncher
                 int i = s.IndexOf('=');
                 if (i < 1) continue;
                 string k = s.Substring(0, i).Trim().ToLowerInvariant(), v = s.Substring(i + 1).Trim();
-                if (panel) { if (k == "collapsed") c.Collapsed = Yes(v); else if (k == "language") c.Language = v.ToLowerInvariant(); continue; }
+                if (panel) { if (k == "collapsed") c.Collapsed = Yes(v); else if (k == "language") c.Language = v.ToLowerInvariant();
+                    else if (k == "closewithlauncher") c.CloseSelf = Yes(v); else if (k == "closeapps") c.CloseApps = Yes(v); else if (k == "game") c.Game = v;
+                    else if (k == "closedelay") { int d; if (int.TryParse(v, out d) && d >= 0) c.CloseDelay = d; }
+                    continue; }
                 if (e == null) continue;
                 switch (k)
                 {
